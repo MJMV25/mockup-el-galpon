@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Gestión de Inventario para El Galpón - Agropecuaria y Veterinaria en Alcalá, Valle del Cauca">
+    <meta name="author" content="Samuel Gómez Jaramillo">
+    <title>El Galpón | Sistema de Inventario - Alcalá, Valle del Cauca</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ========== PANTALLA DE LOGIN ========== -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-left">
+            <div class="login-branding">
+                <div class="brand-logo">
+                    <img src="images/logo/logo.svg" alt="El Galpón" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-warehouse\'></i>'">
+                </div>
+                <h1>El Galpón</h1>
+                <p class="brand-tagline">Sistema de Gestión de Inventario</p>
+                <div class="brand-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Calle 5 #4-33 - Alcalá, Valle del Cauca, Colombia</span>
+                </div>
+                <div class="brand-features">
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Control total de inventario</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Reportes en tiempo real</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Gestión de usuarios y permisos</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Alertas de stock automáticas</span>
+                    </div>
+                </div>
+                <div class="brand-categories">
+                    <span>🐕 Mascotas</span>
+                    <span>🐄 Ganadería</span>
+                    <span>🌾 Agricultura</span>
+                    <span>💊 Veterinaria</span>
+                </div>
+            </div>
+        </div>
+        <div class="login-right">
+            <div class="login-card">
+                <div class="login-header">
+                    <h2>Iniciar Sesión</h2>
+                    <p>Ingresa tus credenciales para acceder al sistema</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-user"></i> Usuario
+                        </label>
+                        <input type="text" id="username" placeholder="Ingresa tu usuario" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i> Contraseña
+                        </label>
+                        <div class="password-input">
+                            <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword()">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-login">
+                        <span>Ingresar al Sistema</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <div class="login-help">
+                    <p><i class="fas fa-info-circle"></i> <strong>Usuarios de prueba:</strong></p>
+                    <div class="demo-users">
+                        <span class="demo-user admin"><i class="fas fa-crown"></i> manuela / admin123</span>
+                        <span class="demo-user admin"><i class="fas fa-crown"></i> carlos / admin123</span>
+                        <span class="demo-user employee"><i class="fas fa-user"></i> sebastian / emp123</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== DASHBOARD PRINCIPAL ========== -->
+    <div id="dashboard" class="dashboard hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="images/logo/logo.svg" alt="El Galpón Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block'">
+                    <i class="fas fa-warehouse" style="display: none;"></i>
+                    <span>El Galpón</span>
+                </div>
+                <button class="sidebar-close" id="sidebarClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name" id="displayUserName">Usuario</span>
+                    <span class="user-role" id="displayUserRole">Rol</span>
+                </div>
+                <button class="user-menu-btn">
+                    <i class="fas fa-ellipsis-v"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Principal</span>
+                    <a href="#" class="nav-item active" data-section="dashboard">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Inventario</span>
+                    <a href="#" class="nav-item" data-section="productos">
+                        <i class="fas fa-boxes-stacked"></i>
+                        <span>Productos</span>
+                        <span class="nav-badge">1,247</span>
+                    </a>
+                    <a href="#" class="nav-item admin-only" data-section="nuevo-producto">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Agregar Producto</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="categorias">
+                        <i class="fas fa-layer-group"></i>
+                        <span>Categorías</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="stock-bajo">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Stock Bajo</span>
+                        <span class="nav-badge warning">12</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Finanzas</span>
+                    <a href="#" class="nav-item" data-section="presupuesto">
+                        <i class="fas fa-wallet"></i>
+                        <span>Presupuesto</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="reportes">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Reportes</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="proveedores">
+                        <i class="fas fa-truck"></i>
+                        <span>Proveedores</span>
+                        <span class="nav-badge">6</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Compras</span>
+                    <a href="#" class="nav-item" data-section="cotizaciones">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>Cotizaciones</span>
+                        <span class="nav-badge info">3</span>
+                    </a>
+                </div>
+
+                <div class="nav-section admin-only">
+                    <span class="nav-section-title">Administración</span>
+                    <a href="#" class="nav-item" data-section="usuarios">
+                        <i class="fas fa-users-cog"></i>
+                        <span>Usuarios</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="configuracion">
+                        <i class="fas fa-cog"></i>
+                        <span>Configuración</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="breadcrumb">
+                        <span id="currentSection">Dashboard</span>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <div class="global-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="globalSearch" placeholder="Buscar productos, categorías...">
+                        <kbd>Ctrl+K</kbd>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <button class="header-btn" id="themeToggleBtn" onclick="toggleThemeButton()">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="header-date">
+                        <i class="fas fa-calendar"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content-wrapper">
+
+                <!-- ===== SECCIÓN DASHBOARD ===== -->
+                <section id="section-dashboard" class="content-section active">
+                    <!-- Welcome Card -->
+                    <div class="welcome-card">
+                        <div class="welcome-content">
+                            <h1>¡Bienvenido, <span id="welcomeUser">Usuario</span>!</h1>
+                            <p>Aquí tienes el resumen de tu inventario para hoy</p>
+                        </div>
+                        <div class="welcome-actions">
+                            <button class="btn btn-primary admin-only" onclick="navigateTo('nuevo-producto')">
+                                <i class="fas fa-plus"></i> Nuevo Producto
+                            </button>
+                            <button class="btn btn-outline" onclick="navigateTo('reportes')">
+                                <i class="fas fa-download"></i> Generar Reporte
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <i class="fas fa-boxes-stacked"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Total Productos</span>
+                                <span class="stat-value" data-count="1247">0</span>
+                                <span class="stat-trend up">
+                                    <i class="fas fa-arrow-up"></i> 12% vs mes anterior
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Valor del Inventario</span>
+                                <span class="stat-value">$48.5M</span>
+                                <span class="stat-trend up">
+                                    <i class="fas fa-arrow-up"></i> 8.3% vs mes anterior
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Productos Bajo Stock</span>
+                                <span class="stat-value" data-count="12">0</span>
+                                <span class="stat-trend down">
+                                    <i class="fas fa-arrow-down"></i> Requiere atención
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Proveedores Activos</span>
+                                <span class="stat-value" data-count="24">0</span>
+                                <span class="stat-trend neutral">
+                                    <i class="fas fa-minus"></i> Sin cambios
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Grid -->
+                    <div class="dashboard-grid">
+                        <!-- Productos por Categoría -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-pie"></i> Distribución por Categoría</h3>
+                                <button class="card-action">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="category-distribution">
+                                    <div class="category-item" data-percent="28">
+                                        <div class="category-info">
+                                            <span class="category-dot" style="background: #3B82F6;"></span>
+                                            <span class="category-name">Alimentos para Mascotas</span>
+                                        </div>
+                                        <div class="category-bar">
+                                            <div class="category-fill" style="width: 28%; background: #3B82F6;"></div>
+                                        </div>
+                                        <span class="category-value">$13.6M (28%)</span>
+                                    </div>
+                                    <div class="category-item" data-percent="22">
+                                        <div class="category-info">
+                                            <span class="category-dot" style="background: #10B981;"></span>
+                                            <span class="category-name">Insumos Agrícolas</span>
+                                        </div>
+                                        <div class="category-bar">
+                                            <div class="category-fill" style="width: 22%; background: #10B981;"></div>
+                                        </div>
+                                        <span class="category-value">$10.7M (22%)</span>
+                                    </div>
+                                    <div class="category-item" data-percent="20">
+                                        <div class="category-info">
+                                            <span class="category-dot" style="background: #F59E0B;"></span>
+                                            <span class="category-name">Medicamentos Veterinarios</span>
+                                        </div>
+                                        <div class="category-bar">
+                                            <div class="category-fill" style="width: 20%; background: #F59E0B;"></div>
+                                        </div>
+                                        <span class="category-value">$9.7M (20%)</span>
+                                    </div>
+                                    <div class="category-item" data-percent="15">
+                                        <div class="category-info">
+                                            <span class="category-dot" style="background: #8B5CF6;"></span>
+                                            <span class="category-name">Accesorios para Mascotas</span>
+                                        </div>
+                                        <div class="category-bar">
+                                            <div class="category-fill" style="width: 15%; background: #8B5CF6;"></div>
+                                        </div>
+                                        <span class="category-value">$7.3M (15%)</span>
+                                    </div>
+                                    <div class="category-item" data-percent="15">
+                                        <div class="category-info">
+                                            <span class="category-dot" style="background: #EC4899;"></span>
+                                            <span class="category-name">Suplementos Animales</span>
+                                        </div>
+                                        <div class="category-bar">
+                                            <div class="category-fill" style="width: 15%; background: #EC4899;"></div>
+                                        </div>
+                                        <span class="category-value">$7.2M (15%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alertas de Stock -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-bell"></i> Alertas de Stock</h3>
+                                <a href="#" class="card-link" onclick="navigateTo('stock-bajo')">Ver todas</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="alerts-list">
+                                    <div class="alert-item critical">
+                                        <div class="alert-icon">
+                                            <i class="fas fa-times-circle"></i>
+                                        </div>
+                                        <div class="alert-content">
+                                            <strong>Dog Chow Adulto 21kg</strong>
+                                            <span>Stock: 3 unidades | Mínimo: 20</span>
+                                        </div>
+                                        <span class="alert-badge critical">Crítico</span>
+                                    </div>
+                                    <div class="alert-item critical">
+                                        <div class="alert-icon">
+                                            <i class="fas fa-times-circle"></i>
+                                        </div>
+                                        <div class="alert-content">
+                                            <strong>Ivermectina 50ml</strong>
+                                            <span>Stock: 5 unidades | Mínimo: 15</span>
+                                        </div>
+                                        <span class="alert-badge critical">Crítico</span>
+                                    </div>
+                                    <div class="alert-item warning">
+                                        <div class="alert-icon">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                        </div>
+                                        <div class="alert-content">
+                                            <strong>Collar Antipulgas Perro</strong>
+                                            <span>Stock: 12 unidades | Mínimo: 15</span>
+                                        </div>
+                                        <span class="alert-badge warning">Bajo</span>
+                                    </div>
+                                    <div class="alert-item warning">
+                                        <div class="alert-icon">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                        </div>
+                                        <div class="alert-content">
+                                            <strong>Fertilizante NPK 50kg</strong>
+                                            <span>Stock: 8 unidades | Mínimo: 10</span>
+                                        </div>
+                                        <span class="alert-badge warning">Bajo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actividad Reciente -->
+                        <div class="card full-width">
+                            <div class="card-header">
+                                <h3><i class="fas fa-history"></i> Actividad Reciente</h3>
+                                <div class="card-tabs">
+                                    <button class="tab-btn active" onclick="filterActivity('hoy')">Hoy</button>
+                                    <button class="tab-btn" onclick="filterActivity('semana')">Esta Semana</button>
+                                    <button class="tab-btn" onclick="filterActivity('mes')">Este Mes</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="activity-timeline">
+                                    <div class="activity-item">
+                                        <div class="activity-time">10:45 AM</div>
+                                        <div class="activity-dot add"></div>
+                                        <div class="activity-content">
+                                            <p><strong>Manuela Gómez</strong> agregó <strong>50 unidades</strong> de "Cat Chow Gatitos 8kg"</p>
+                                            <span class="activity-category">Alimentos para Mascotas</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-time">09:30 AM</div>
+                                        <div class="activity-dot edit"></div>
+                                        <div class="activity-content">
+                                            <p><strong>Sebastián Rodríguez</strong> actualizó precio de "Vacuna Triple Canina"</p>
+                                            <span class="activity-category">Medicamentos Veterinarios</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-time">08:15 AM</div>
+                                        <div class="activity-dot remove"></div>
+                                        <div class="activity-content">
+                                            <p><strong>Carlos Manuel Gómez</strong> registró salida de <strong>5 unidades</strong> de "Semillas de Maíz 25kg"</p>
+                                            <span class="activity-category">Insumos Agrícolas</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-time">Ayer</div>
+                                        <div class="activity-dot add"></div>
+                                        <div class="activity-content">
+                                            <p><strong>Manuela Gómez</strong> agregó nuevo producto "Cama Ortopédica para Perros XL"</p>
+                                            <span class="activity-category">Accesorios para Mascotas</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== SECCIÓN PRODUCTOS ===== -->
+                <section id="section-productos" class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Gestión de Productos</h2>
+                            <p>Administra todos los productos del inventario</p>
+                        </div>
+                        <div class="section-actions">
+                            <button class="btn btn-outline" onclick="exportProducts()">
+                                <i class="fas fa-download"></i> Exportar
+                            </button>
+                            <button class="btn btn-primary admin-only" onclick="navigateTo('nuevo-producto')">
+                                <i class="fas fa-plus"></i> Nuevo Producto
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="filters-bar">
+                        <div class="search-filter">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="productSearch" placeholder="Buscar por nombre o código...">
+                        </div>
+                        <select class="filter-select" id="categoryFilter">
+                            <option value="">Todas las Categorías</option>
+                            <option value="alimentos">🐕 Alimentos para Mascotas</option>
+                            <option value="medicamentos">💊 Medicamentos Veterinarios</option>
+                            <option value="suplementos">💪 Suplementos Animales</option>
+                            <option value="insumos">🌾 Insumos Agrícolas</option>
+                            <option value="accesorios">🎀 Accesorios para Mascotas</option>
+                        </select>
+                        <select class="filter-select" id="stockFilter">
+                            <option value="">Todo el Stock</option>
+                            <option value="normal">✅ Stock Normal</option>
+                            <option value="bajo">⚠️ Stock Bajo</option>
+                            <option value="critico">🔴 Stock Crítico</option>
+                        </select>
+                        <select class="filter-select" id="sortFilter">
+                            <option value="nombre">Ordenar por Nombre</option>
+                            <option value="precio-asc">Precio: Menor a Mayor</option>
+                            <option value="precio-desc">Precio: Mayor a Menor</option>
+                            <option value="stock">Stock Disponible</option>
+                        </select>
+                    </div>
+
+                    <!-- Products Table -->
+                    <div class="table-container">
+                        <table class="data-table" id="productsTable">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" class="checkbox-all"></th>
+                                    <th>Código</th>
+                                    <th>Producto</th>
+                                    <th>Categoría</th>
+                                    <th>Stock</th>
+                                    <th>P. Compra</th>
+                                    <th>P. Venta</th>
+                                    <th>Valor Total</th>
+                                    <th class="admin-only">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <!-- Productos se insertan dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <div class="pagination-info">
+                            Mostrando <strong>1-10</strong> de <strong>1,247</strong> productos
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn">3</button>
+                            <span class="page-dots">...</span>
+                            <button class="page-btn">125</button>
+                            <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== SECCIÓN NUEVO PRODUCTO ===== -->
+                <section id="section-nuevo-producto" class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Agregar Nuevo Producto</h2>
+                            <p>Complete el formulario para registrar un nuevo producto</p>
+                        </div>
+                    </div>
+
+                    <div class="form-container">
+                        <form id="productForm" class="product-form">
+                            <div class="form-section">
+                                <h3><i class="fas fa-info-circle"></i> Información Básica</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="prodCodigo">Código del Producto *</label>
+                                        <input type="text" id="prodCodigo" placeholder="Ej: ALI-001" required>
+                                        <span class="form-hint">Código único para identificar el producto</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prodNombre">Nombre del Producto *</label>
+                                        <input type="text" id="prodNombre" placeholder="Nombre completo del producto" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prodCategoria">Categoría *</label>
+                                        <select id="prodCategoria" required onchange="updateSubcategory()">
+                                            <option value="">Seleccionar categoría...</option>
+                                            <option value="alimentos">🐕 Alimentos para Mascotas</option>
+                                            <option value="medicamentos">💊 Medicamentos Veterinarios</option>
+                                            <option value="suplementos">💪 Suplementos Animales</option>
+                                            <option value="insumos">🌾 Insumos Agrícolas</option>
+                                            <option value="accesorios">🎀 Accesorios para Mascotas</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prodSubcategoria">Subcategoría</label>
+                                        <select id="prodSubcategoria">
+                                            <option value="">Seleccionar subcategoría...</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Nuevo: Soportado por factura -->
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="prodFacturable">
+                                            <span>Soportado por factura</span>
+                                            <small class="form-hint">Marcar si el producto puede incluirse en facturas</small>
+                                        </label>
+                                    </div>
+                                </div>
+                                <p class="form-note">El stock inicial será 0. Para aumentar stock usa la opción "Registrar Ingreso" en el detalle del producto o en el listado.</p>
+                            </div>
+
+                            <div class="form-section">
+                                <h3><i class="fas fa-boxes"></i> Inventario y Precios</h3>
+                                <div class="form-grid cols-4">
+                                    <!-- Eliminado campo de Cantidad Inicial. El stock se gestiona mediante ingresos individuales -->
+                                    <div class="form-group">
+                                        <label for="prodStockMin">Stock Mínimo</label>
+                                        <input type="number" id="prodStockMin" placeholder="10" min="0">
+                                        <span class="form-hint">Alerta cuando baje de este nivel</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prodPrecioCompra">Precio de Compra</label>
+                                        <div class="input-with-icon">
+                                            <span class="input-icon">$</span>
+                                            <input type="number" id="prodPrecioCompra" placeholder="0" min="0">
+                                        </div>
+                                        <span class="form-hint">Opcional: precio de referencia (las entradas guardan su propio precio)</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prodPrecioVenta">Precio de Venta *</label>
+                                        <div class="input-with-icon">
+                                            <span class="input-icon">$</span>
+                                            <input type="number" id="prodPrecioVenta" placeholder="0" min="0" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="margin-calculator">
+                                    <span><i class="fas fa-calculator"></i> Margen de ganancia: </span>
+                                    <strong id="marginPercent">0%</strong>
+                                    <span class="margin-value">($<span id="marginValue">0</span> por unidad)</span>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3><i class="fas fa-truck"></i> Proveedor</h3>
+                                <div class="form-grid cols-2">
+                                    <div class="form-group">
+                                        <label for="prodProveedor">Proveedor</label>
+                                        <select id="prodProveedor">
+                                            <option value="">Seleccionar proveedor...</option>
+                                            <option value="purina">Purina Colombia</option>
+                                            <option value="bayer">Bayer Animal Health</option>
+                                            <option value="agrocampo">Agrocampo S.A.</option>
+                                            <option value="gabrica">Gabrica</option>
+                                            <option value="italcol">Italcol</option>
+                                            <option value="otro">Otro proveedor</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prodUbicacion">Ubicación en Bodega</label>
+                                        <input type="text" id="prodUbicacion" placeholder="Ej: Estante A-3">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3><i class="fas fa-align-left"></i> Descripción</h3>
+                                <div class="form-group full-width">
+                                    <textarea id="prodDescripcion" rows="3" placeholder="Descripción detallada del producto..."></textarea>
+                                </div>
+                            </div>
+
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" onclick="navigateTo('productos')">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="clearForm()">
+                                    <i class="fas fa-eraser"></i> Limpiar
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Guardar Producto
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ===== SECCIÓN CATEGORÍAS ===== -->
+                <section id="section-categorias" class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Categorías de Productos</h2>
+                            <p>Explora el inventario por categoría</p>
+                        </div>
+                    </div>
+
+                    <div class="categories-grid">
+                        <div class="category-card" onclick="filterByCategory('alimentos')">
+                            <div class="category-icon" style="background: linear-gradient(135deg, #3B82F6, #1D4ED8);">
+                                <i class="fas fa-bone"></i>
+                            </div>
+                            <div class="category-content">
+                                <h3>Alimentos para Mascotas</h3>
+                                <p>Concentrados, snacks y alimentos especializados</p>
+                                <div class="category-stats">
+                                    <div class="cat-stat">
+                                        <span class="cat-stat-value">342</span>
+                                        <span class="cat-stat-label">Productos</span>
+                                    </div>
+                                    <div class="cat-stat">
+                                        <span class="cat-stat-value">$13.6M</span>
+                                        <span class="cat-stat-label">Valor</span>
+                                    </div>
+                                </div>
+                                <div class="category-subcats">
+                                    <span>Perros</span>
+                                    <span>Gatos</span>
+                                    <span>Aves</span>
+                                    <span>Peces</span>
+                                    <span>+4</span>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right category-arrow"></i>
+                        </div>
+
+                        <div class="category-card" onclick="filterByCategory('medicamentos')">
+                            <div class="category-icon" style="background: linear-gradient(135deg, #F59E0B, #D97706);">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <div class="category-content">
+                                <h3>Medicamentos Veterinarios</h3>
+                                <p>Vacunas, antiparasitarios y tratamientos</p>
+                                <div class="category-stats">
+                                    <div class="cat-stat">
+                                        <span class="cat-stat-value">186</span>
+                                        <span class="cat-stat-label">Productos</span>
+                                    </div>
+                                    <div class="cat-stat">
+                                        <span class="cat-stat-value">$9.7M</span>
+                                        <span class="cat-stat-label">Valor</span>
+                                    </div>
+                                </div>
+                                <div class="category-subcats">
+                                    <span>Vacunas</span>
+                                    <span>Antiparasitarios</span>
+                                    <span>Antibióticos</span>
+                                    <span>+6</span>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right category-arrow"></i>
+                        </div>
+
+                        <div class="category-card" onclick="filterByCategory('suplementos')">
+                            <div class="category-icon" style="background: linear-gradient(135deg, #EC4899, #BE185D);">
+                                <i class="fas fa-capsules"></i>
+                            </div>
+                            <div class="category-content">
+                                <h3>Suplementos Animales</h3>
+                                <p>Vitaminas, minerales y nutracéuticos</p>
+                                <div class="category-stats">
+                                    <div class="cat-stat">
+                                        <span class="cat-stat-value">124</span>
+                                        <span class="cat-stat-label">Productos</span>
+                                    </div>
+                                    <div class="cat-stat">
+                                        <span class="cat-stat-value">$7.2M</span>
+                                        <span class="cat-stat-label">Valor</span>
+                                    </div>
+                                </div>
+                                <div class="category-subcats">
+                                    <span>Vitaminas</span>
+                                    <span>Minerales</span>
+                                    <span>Probióticos</span>
+                                    <span>+3</span>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right category-arrow"></i>
+                        </div>
+
+                        <div class="category-card" onclick="filterByCategory('insumos')">
+                            <div class="category-icon" style="background: linear-gradient(135deg, #10B981, #047857);">
+                                <i class="fas fa-tractor"></i>
+                            </div>
+                            <div class="category-content">
+                                <h3>Insumos Agrícolas</h3>
+                                <p>Fertilizantes, semillas y herramientas</p>
+                                <div class="category-stats">
+                                    <div class="cat-stat">
+                                        <span class="cat-stat-value">298</span>
+                                        <span class="cat-stat-label">Productos</span>
+                                    </div>
+                                    <div class="cat-stat">
+                                        <span class="cat-stat-value">$10.7M</span>
+                                        <span class="cat-stat-label">Valor</span>
+                                    </div>
+                                </div>
+                                <div class="category-subcats">
+                                    <span>Fertilizantes</span>
+                                    <span>Semillas</span>
+                                    <span>Herbicidas</span>
+                                    <span>+5</span>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right category-arrow"></i>
+                        </div>
+
+                        <div class="category-card" onclick="filterByCategory('accesorios')">
+                            <div class="category-icon" style="background: linear-gradient(135deg, #8B5CF6, #6D28D9);">
+                                <i class="fas fa-paw"></i>
+                            </div>
+                            <div class="category-content">
+                                <h3>Accesorios para Mascotas</h3>
+                                <p>Camas, juguetes, collares y más</p>
+                                <div class="category-stats">
+                                    <div class="cat-stat">
+                                        <span class="cat-stat-value">297</span>
+                                        <span class="cat-stat-label">Productos</span>
+                                    </div>
+                                    <div class="cat-stat">
+                                        <span class="cat-stat-value">$7.3M</span>
+                                        <span class="cat-stat-label">Valor</span>
+                                    </div>
+                                </div>
+                                <div class="category-subcats">
+                                    <span>Camas</span>
+                                    <span>Juguetes</span>
+                                    <span>Collares</span>
+                                    <span>+8</span>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right category-arrow"></i>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== SECCIÓN STOCK BAJO ===== -->
+                <section id="section-stock-bajo" class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Productos con Stock Bajo</h2>
+                            <p>Productos que necesitan reabastecimiento</p>
+                        </div>
+                        <div class="section-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-file-export"></i> Exportar Lista
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="stock-alerts-grid">
+                        <div class="stock-summary-cards">
+                            <div class="stock-summary critical">
+                                <div class="stock-summary-icon">
+                                    <i class="fas fa-times-circle"></i>
+                                </div>
+                                <div class="stock-summary-content">
+                                    <span class="stock-summary-value">5</span>
+                                    <span class="stock-summary-label">Stock Crítico</span>
+                                </div>
+                            </div>
+                            <div class="stock-summary warning">
+                                <div class="stock-summary-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="stock-summary-content">
+                                    <span class="stock-summary-value">7</span>
+                                    <span class="stock-summary-label">Stock Bajo</span>
+                                </div>
+                            </div>
+                            <div class="stock-summary info">
+                                <div class="stock-summary-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stock-summary-content">
+                                    <span class="stock-summary-value">$2.4M</span>
+                                    <span class="stock-summary-label">Inversión Requerida</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Estado</th>
+                                        <th>Producto</th>
+                                        <th>Categoría</th>
+                                        <th>Stock Actual</th>
+                                        <th>Stock Mínimo</th>
+                                        <th>Faltante</th>
+                                        <th>Costo Reposición</th>
+                                        <th class="admin-only">Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="status-badge critical"><i class="fas fa-circle"></i> Crítico</span></td>
+                                        <td><strong>Dog Chow Adulto 21kg</strong></td>
+                                        <td>Alimentos para Mascotas</td>
+                                        <td><span class="stock-value critical">3</span></td>
+                                        <td>20</td>
+                                        <td>17</td>
+                                        <td>$1,445,000</td>
+                                        <td class="admin-only"><button class="btn btn-sm btn-primary">Pedir</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="status-badge critical"><i class="fas fa-circle"></i> Crítico</span></td>
+                                        <td><strong>Ivermectina 50ml</strong></td>
+                                        <td>Medicamentos Veterinarios</td>
+                                        <td><span class="stock-value critical">5</span></td>
+                                        <td>15</td>
+                                        <td>10</td>
+                                        <td>$350,000</td>
+                                        <td class="admin-only"><button class="btn btn-sm btn-primary">Pedir</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="status-badge warning"><i class="fas fa-circle"></i> Bajo</span></td>
+                                        <td><strong>Collar Antipulgas Perro L</strong></td>
+                                        <td>Accesorios para Mascotas</td>
+                                        <td><span class="stock-value warning">12</span></td>
+                                        <td>15</td>
+                                        <td>3</td>
+                                        <td>$75,000</td>
+                                        <td class="admin-only"><button class="btn btn-sm btn-primary">Pedir</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="status-badge warning"><i class="fas fa-circle"></i> Bajo</span></td>
+                                        <td><strong>Fertilizante NPK 50kg</strong></td>
+                                        <td>Insumos Agrícolas</td>
+                                        <td><span class="stock-value warning">8</span></td>
+                                        <td>10</td>
+                                        <td>2</td>
+                                        <td>$120,000</td>
+                                        <td class="admin-only"><button class="btn btn-sm btn-primary">Pedir</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="status-badge warning"><i class="fas fa-circle"></i> Bajo</span></td>
+                                        <td><strong>Vitamina E Equinos 1L</strong></td>
+                                        <td>Suplementos Animales</td>
+                                        <td><span class="stock-value warning">6</span></td>
+                                        <td>8</td>
+                                        <td>2</td>
+                                        <td>$180,000</td>
+                                        <td class="admin-only"><button class="btn btn-sm btn-primary">Pedir</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== SECCIÓN PRESUPUESTO ===== -->
+                <section id="section-presupuesto" class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Presupuesto del Inventario</h2>
+                            <p>Análisis financiero del inventario actual</p>
+                        </div>
+                    </div>
+
+                    <div class="budget-overview">
+                        <div class="budget-main">
+                            <div class="budget-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="budget-info">
+                                <span class="budget-label">Valor Total del Inventario</span>
+                                <span class="budget-value">$48,500,000</span>
+                                <span class="budget-subtext">COP - Pesos Colombianos</span>
+                            </div>
+                        </div>
+                        <div class="budget-metrics">
+                            <div class="budget-metric">
+                                <i class="fas fa-shopping-cart"></i>
+                                <div>
+                                    <span class="metric-value">$40,200,000</span>
+                                    <span class="metric-label">Costo de Adquisición</span>
+                                </div>
+                            </div>
+                            <div class="budget-metric">
+                                <i class="fas fa-chart-line"></i>
+                                <div>
+                                    <span class="metric-value success">$8,300,000</span>
+                                    <span class="metric-label">Ganancia Potencial (20.6%)</span>
+                                </div>
+                            </div>
+                            <div class="budget-metric">
+                                <i class="fas fa-boxes"></i>
+                                <div>
+                                    <span class="metric-value">1,247</span>
+                                    <span class="metric-label">Total de Productos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="budget-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-bar"></i> Valor por Categoría</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="budget-chart">
+                                    <div class="chart-bar-item">
+                                        <div class="chart-bar-label">
+                                            <span>🐕 Alimentos para Mascotas</span>
+                                            <strong>$13,580,000</strong>
+                                        </div>
+                                        <div class="chart-bar-container">
+                                            <div class="chart-bar-fill" style="width: 28%; background: #3B82F6;">28%</div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-bar-item">
+                                        <div class="chart-bar-label">
+                                            <span>🌾 Insumos Agrícolas</span>
+                                            <strong>$10,670,000</strong>
+                                        </div>
+                                        <div class="chart-bar-container">
+                                            <div class="chart-bar-fill" style="width: 22%; background: #10B981;">22%</div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-bar-item">
+                                        <div class="chart-bar-label">
+                                            <span>💊 Medicamentos Veterinarios</span>
+                                            <strong>$9,700,000</strong>
+                                        </div>
+                                        <div class="chart-bar-container">
+                                            <div class="chart-bar-fill" style="width: 20%; background: #F59E0B;">20%</div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-bar-item">
+                                        <div class="chart-bar-label">
+                                            <span>🎀 Accesorios para Mascotas</span>
+                                            <strong>$7,275,000</strong>
+                                        </div>
+                                        <div class="chart-bar-container">
+                                            <div class="chart-bar-fill" style="width: 15%; background: #8B5CF6;">15%</div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-bar-item">
+                                        <div class="chart-bar-label">
+                                            <span>💪 Suplementos Animales</span>
+                                            <strong>$7,275,000</strong>
+                                        </div>
+                                        <div class="chart-bar-container">
+                                            <div class="chart-bar-fill" style="width: 15%; background: #EC4899;">15%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-info-circle"></i> Resumen Financiero</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="financial-details">
+                                    <div class="financial-row">
+                                        <span>Productos in stock normal</span>
+                                        <span class="value">1,235</span>
+                                    </div>
+                                    <div class="financial-row">
+                                        <span>Productos con bajo stock</span>
+                                        <span class="value warning">12</span>
+                                    </div>
+                                    <div class="financial-row">
+                                        <span>Margen promedio de ganancia</span>
+                                        <span class="value success">20.6%</span>
+                                    </div>
+                                    <div class="financial-row">
+                                        <span>Producto más valioso</span>
+                                        <span class="value">Concentrado Ganado 40kg</span>
+                                    </div>
+                                    <div class="financial-row">
+                                        <span>Categoría más rentable</span>
+                                        <span class="value">Medicamentos (24.5%)</span>
+                                    </div>
+                                    <div class="financial-row separator">
+                                        <span>Inversión para reabastecer</span>
+                                        <span class="value warning">$2,170,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== SECCIÓN REPORTES ===== -->
+                <section id="section-reportes" class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Centro de Reportes</h2>
+                            <p>Genera y descarga reportes del sistema</p>
+                        </div>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="report-card" onclick="generateReport('inventario')">
+                            <div class="report-icon blue">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h3>Inventario Completo</h3>
+                            <p>Listado detallado de todos los productos con stock, precios y valores</p>
+                            <div class="report-meta">
+                                <span><i class="fas fa-file-excel"></i> Excel</span>
+                                <span><i class="fas fa-file-pdf"></i> PDF</span>
+                            </div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-download"></i> Generar
+                            </button>
+                        </div>
+
+                        <div class="report-card" onclick="generateReport('stock-bajo')">
+                            <div class="report-icon orange">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h3>Productos Bajo Stock</h3>
+                            <p>Lista de productos que requieren reabastecimiento urgente</p>
+                            <div class="report-meta">
+                                <span><i class="fas fa-file-excel"></i> Excel</span>
+                                <span><i class="fas fa-file-pdf"></i> PDF</span>
+                            </div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-download"></i> Generar
+                            </button>
+                        </div>
+
+                        <div class="report-card" onclick="generateReport('categorias')">
+                            <div class="report-icon purple">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h3>Análisis por Categoría</h3>
+                            <p>Distribución de productos y valores por cada categoría</p>
+                            <div class="report-meta">
+                                <span><i class="fas fa-file-excel"></i> Excel</span>
+                                <span><i class="fas fa-file-pdf"></i> PDF</span>
+                            </div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-download"></i> Generar
+                            </button>
+                        </div>
+
+                        <div class="report-card" onclick="generateReport('valoracion')">
+                            <div class="report-icon green">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <h3>Valoración Financiera</h3>
+                            <p>Análisis de costos, precios de venta y márgenes de ganancia</p>
+                            <div class="report-meta">
+                                <span><i class="fas fa-file-excel"></i> Excel</span>
+                                <span><i class="fas fa-file-pdf"></i> PDF</span>
+                            </div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-download"></i> Generar
+                            </button>
+                        </div>
+
+                        <div class="report-card" onclick="generateReport('movimientos')">
+                            <div class="report-icon teal">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3>Movimientos de Inventario</h3>
+                            <p>Historial de entradas y salidas de productos</p>
+                            <div class="report-meta">
+                                <span><i class="fas fa-file-excel"></i> Excel</span>
+                                <span><i class="fas fa-file-pdf"></i> PDF</span>
+                            </div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-download"></i> Generar
+                            </button>
+                        </div>
+
+                        <div class="report-card" onclick="generateReport('proveedores')">
+                            <div class="report-icon pink">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <h3>Reporte de Proveedores</h3>
+                            <p>Lista de proveedores con productos y montos de compra</p>
+                            <div class="report-meta">
+                                <span><i class="fas fa-file-excel"></i> Excel</span>
+                                <span><i class="fas fa-file-pdf"></i> PDF</span>
+                            </div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-download"></i> Generar
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== SECCIÓN USUARIOS ===== -->
+                <section id="section-usuarios" class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Gestión de Usuarios</h2>
+                            <p>Administra los usuarios del sistema y sus permisos</p>
+                        </div>
+                        <div class="section-actions">
+                            <button class="btn btn-primary" onclick="openUserModal()">
+                                <i class="fas fa-user-plus"></i> Nuevo Usuario
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="users-section">
+                        <div class="users-list">
+                            <div class="user-card-item">
+                                <div class="user-card-avatar admin">
+                                    <span>MG</span>
+                                </div>
+                                <div class="user-card-info">
+                                    <h4>Manuela Gómez</h4>
+                                    <span class="user-card-email">manuela.gomez@elgalpon-alcala.com</span>
+                                    <div class="user-card-meta">
+                                        <span class="user-badge admin"><i class="fas fa-crown"></i> Administrador</span>
+                                        <span class="user-status online"><i class="fas fa-circle"></i> En línea</span>
+                                    </div>
+                                </div>
+                                <div class="user-card-actions">
+                                    <button class="btn-icon" title="Editar"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon" title="Permisos"><i class="fas fa-key"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="user-card-item">
+                                <div class="user-card-avatar admin">
+                                    <span>CG</span>
+                                </div>
+                                <div class="user-card-info">
+                                    <h4>Carlos Manuel Gómez</h4>
+                                    <span class="user-card-email">carlos.gomez@elgalpon-alcala.com</span>
+                                    <div class="user-card-meta">
+                                        <span class="user-badge admin"><i class="fas fa-crown"></i> Administrador</span>
+                                        <span class="user-status online"><i class="fas fa-circle"></i> En línea</span>
+                                    </div>
+                                </div>
+                                <div class="user-card-actions">
+                                    <button class="btn-icon" title="Editar"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon" title="Permisos"><i class="fas fa-key"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="user-card-item">
+                                <div class="user-card-avatar employee">
+                                    <span>SR</span>
+                                </div>
+                                <div class="user-card-info">
+                                    <h4>Sebastián Rodríguez</h4>
+                                    <span class="user-card-email">sebastian.rodriguez@elgalpon-alcala.com</span>
+                                    <div class="user-card-meta">
+                                        <span class="user-badge employee"><i class="fas fa-user"></i> Empleado</span>
+                                        <span class="user-status online"><i class="fas fa-circle"></i> En línea</span>
+                                    </div>
+                                </div>
+                                <div class="user-card-actions">
+                                    <button class="btn-icon" title="Editar"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon" title="Permisos"><i class="fas fa-key"></i></button>
+                                    <button class="btn-icon danger" title="Desactivar"><i class="fas fa-ban"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="permissions-panel">
+                            <h3><i class="fas fa-shield-alt"></i> Matriz de Permisos</h3>
+                            <table class="permissions-table">
+                                <thead>
+                                    <tr>
+                                        <th>Permiso</th>
+                                        <th><i class="fas fa-crown"></i> Admin</th>
+                                        <th><i class="fas fa-user"></i> Empleado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Ver inventario</td>
+                                        <td><i class="fas fa-check text-success"></i></td>
+                                        <td><i class="fas fa-check text-success"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Agregar productos</td>
+                                        <td><i class="fas fa-check text-success"></i></td>
+                                        <td><i class="fas fa-times text-danger"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Editar productos</td>
+                                        <td><i class="fas fa-check text-success"></i></td>
+                                        <td><i class="fas fa-times text-danger"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Eliminar productos</td>
+                                        <td><i class="fas fa-check text-success"></i></td>
+                                        <td><i class="fas fa-times text-danger"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ver presupuesto</td>
+                                        <td><i class="fas fa-check text-success"></i></td>
+                                        <td><i class="fas fa-check text-success"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Generar reportes</td>
+                                        <td><i class="fas fa-check text-success"></i></td>
+                                        <td><i class="fas fa-check text-success"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Gestionar usuarios</td>
+                                        <td><i class="fas fa-check text-success"></i></td>
+                                        <td><i class="fas fa-times text-danger"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Configuración sistema</td>
+                                        <td><i class="fas fa-check text-success"></i></td>
+                                        <td><i class="fas fa-times text-danger"></i></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== SECCIÓN PROVEEDORES ===== -->
+                <section id="section-proveedores" class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Gestión de Proveedores</h2>
+                            <p>Administra tus proveedores, compras y relaciones comerciales</p>
+                        </div>
+                        <div class="section-actions admin-only">
+                            <button class="btn btn-outline" onclick="openComparatorModal()">
+                                <i class="fas fa-balance-scale"></i> Comparar
+                            </button>
+                            <button class="btn btn-primary" onclick="openSupplierModal()">
+                                <i class="fas fa-plus"></i> Nuevo Proveedor
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Estadísticas de Proveedores -->
+                    <div class="suppliers-stats-panel">
+                        <div class="stat-card-small">
+                            <div class="stat-icon-small blue">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="stat-content-small">
+                                <span class="stat-value-small" id="totalSuppliers">6</span>
+                                <span class="stat-label-small">Proveedores Activos</span>
+                            </div>
+                        </div>
+                        <div class="stat-card-small">
+                            <div class="stat-icon-small green">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content-small">
+                                <span class="stat-value-small" id="suppliersNoDeb">4</span>
+                                <span class="stat-label-small">Al Día</span>
+                            </div>
+                        </div>
+                        <div class="stat-card-small">
+                            <div class="stat-icon-small orange">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-content-small">
+                                <span class="stat-value-small" id="suppliersWithDebt">2</span>
+                                <span class="stat-label-small">Con Deuda</span>
+                            </div>
+                        </div>
+                        <div class="stat-card-small">
+                            <div class="stat-icon-small red">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-content-small">
+                                <span class="stat-value-small" id="totalDebt">$730K</span>
+                                <span class="stat-label-small">Deuda Total</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Búsqueda y Filtros -->
+                    <div class="suppliers-filters">
+                        <div class="search-filter">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="supplierSearch" placeholder="Buscar proveedor por nombre, email o teléfono..." onkeyup="filterSuppliers()">
+                        </div>
+                        <select class="filter-select" id="supplierStatusFilter" onchange="filterSuppliers()">
+                            <option value="">Todos los Estados</option>
+                            <option value="active">✅ Al Día</option>
+                            <option value="debt">⚠️ Con Deuda</option>
+                        </select>
+                        <select class="filter-select" id="supplierSortFilter" onchange="filterSuppliers()">
+                            <option value="name">Ordenar por Nombre</option>
+                            <option value="debt-desc">Deuda: Mayor a Menor</option>
+                            <option value="debt-asc">Deuda: Menor a Mayor</option>
+                            <option value="products">Más Productos</option>
+                        </select>
+                        <button class="btn btn-sm btn-secondary" onclick="resetSupplierFilters()">
+                            <i class="fas fa-redo"></i> Reiniciar
+                        </button>
+                    </div>
+
+                    <div class="suppliers-grid" id="suppliersContainer">
+                        <div class="supplier-card" id="supplier-1">
+                            <div class="supplier-header">
+                                <div class="supplier-avatar">P</div>
+                                <div class="supplier-info">
+                                    <h3>Purina Colombia</h3>
+                                    <span class="supplier-contact">ventas@purina.com.co</span>
+                                </div>
+                                <div class="supplier-status active">
+                                    <i class="fas fa-circle"></i> Activo
+                                </div>
+                            </div>
+                            <div class="supplier-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">8</span>
+                                    <span class="stat-label">Productos</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value success">$0</span>
+                                    <span class="stat-label">Deuda</span>
+                                </div>
+                            </div>
+                            <div class="supplier-actions admin-only">
+                                <button class="btn-icon" title="Ver detalles" onclick="viewSupplier(1)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon" title="Editar" onclick="editSupplier(1)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="Contactar" onclick="contactSupplier(1)">
+                                    <i class="fas fa-phone"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="supplier-card" id="supplier-2">
+                            <div class="supplier-header">
+                                <div class="supplier-avatar">M</div>
+                                <div class="supplier-info">
+                                    <h3>Mars Colombia</h3>
+                                    <span class="supplier-contact">pedidos@mars.com.co</span>
+                                </div>
+                                <div class="supplier-status debt">
+                                    <i class="fas fa-exclamation-triangle"></i> Deuda
+                                </div>
+                            </div>
+                            <div class="supplier-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">5</span>
+                                    <span class="stat-label">Productos</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value warning">$450,000</span>
+                                    <span class="stat-label">Deuda</span>
+                                </div>
+                            </div>
+                            <div class="supplier-actions admin-only">
+                                <button class="btn-icon" title="Ver detalles" onclick="viewSupplier(2)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon" title="Editar" onclick="editSupplier(2)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon warning" title="Recordar pago" onclick="remindPayment(2)">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="supplier-card" id="supplier-3">
+                            <div class="supplier-header">
+                                <div class="supplier-avatar">B</div>
+                                <div class="supplier-info">
+                                    <h3>Bayer Animal Health</h3>
+                                    <span class="supplier-contact">colombia@bayer.com</span>
+                                </div>
+                                <div class="supplier-status active">
+                                    <i class="fas fa-circle"></i> Activo
+                                </div>
+                            </div>
+                            <div class="supplier-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">12</span>
+                                    <span class="stat-label">Productos</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value success">$0</span>
+                                    <span class="stat-label">Deuda</span>
+                                </div>
+                            </div>
+                            <div class="supplier-actions admin-only">
+                                <button class="btn-icon" title="Ver detalles" onclick="viewSupplier(3)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon" title="Editar" onclick="editSupplier(3)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="Contactar" onclick="contactSupplier(3)">
+                                    <i class="fas fa-phone"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="supplier-card" id="supplier-4">
+                            <div class="supplier-header">
+                                <div class="supplier-avatar">Z</div>
+                                <div class="supplier-info">
+                                    <h3>Zoetis</h3>
+                                    <span class="supplier-contact">info@zoetis.com.co</span>
+                                </div>
+                                <div class="supplier-status active">
+                                    <i class="fas fa-circle"></i> Activo
+                                </div>
+                            </div>
+                            <div class="supplier-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">7</span>
+                                    <span class="stat-label">Productos</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value success">$0</span>
+                                    <span class="stat-label">Deuda</span>
+                                </div>
+                            </div>
+                            <div class="supplier-actions admin-only">
+                                <button class="btn-icon" title="Ver detalles" onclick="viewSupplier(4)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon" title="Editar" onclick="editSupplier(4)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="Contactar" onclick="contactSupplier(4)">
+                                    <i class="fas fa-phone"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== SECCIÓN CONFIGURACIÓN ===== -->
+                <section id="section-configuracion" class="content-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Configuración del Sistema</h2>
+                            <p>Personaliza el comportamiento del sistema</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <i class="fas fa-store"></i>
+                                <h3>Información del Negocio</h3>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="setting-item">
+                                    <label>Nombre del negocio</label>
+                                    <input type="text" value="El Galpón - Agropecuaria y Veterinaria">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Dirección</label>
+                                    <input type="text" value="Calle 5 #4-33, Alcalá, Valle del Cauca">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Municipio</label>
+                                    <input type="text" value="Alcalá, Valle del Cauca, Colombia">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Teléfono</label>
+                                    <input type="text" value="+57 315 000 0000">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Email</label>
+                                    <input type="email" value="contacto@elgalpon-alcala.com">
+                                </div>
+                                <button class="btn btn-primary">Guardar Cambios</button>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <i class="fas fa-bell"></i>
+                                <h3>Notificaciones</h3>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="setting-toggle">
+                                    <div class="setting-toggle-info">
+                                        <span>Alerta de stock bajo</span>
+                                        <small>Notificar cuando un producto esté bajo stock mínimo</small>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-toggle">
+                                    <div class="setting-toggle-info">
+                                        <span>Notificaciones por email</span>
+                                        <small>Enviar alertas al correo electrónico</small>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-toggle">
+                                    <div class="setting-toggle-info">
+                                        <span>Resumen diario</span>
+                                        <small>Recibir un resumen de actividad cada día</small>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <i class="fas fa-database"></i>
+                                <h3>Datos y Respaldos</h3>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="backup-info">
+                                    <p><i class="fas fa-check-circle text-success"></i> Último respaldo: <strong>Hoy, 06:00 AM</strong></p>
+                                    <p><i class="fas fa-hdd"></i> Tamaño de datos: <strong>245 MB</strong></p>
+                                </div>
+                                <div class="backup-actions">
+                                    <button class="btn btn-outline">
+                                        <i class="fas fa-download"></i> Exportar Datos
+                                    </button>
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-sync"></i> Respaldar Ahora
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <i class="fas fa-palette"></i>
+                                <h3>Apariencia</h3>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="setting-toggle">
+                                    <div class="setting-toggle-info">
+                                        <span>Modo oscuro</span>
+                                        <small>Cambiar a tema oscuro</small>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="darkModeToggle">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-toggle">
+                                    <div class="setting-toggle-info">
+                                        <span>Animaciones</span>
+                                        <small>Habilitar animaciones de la interfaz</small>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== MÓDULO DE COTIZACIONES ========== -->
+                
+                <!-- 1️⃣ LISTADO DE COTIZACIONES -->
+                <section id="section-cotizaciones" class="content-section">
+                    <div class="section-header-bar">
+                        <div>
+                            <h2><i class="fas fa-file-invoice"></i> Cotizaciones</h2>
+                            <p class="section-subtitle">Gestión y comparación de cotizaciones de proveedores</p>
+                        </div>
+                        <button class="btn btn-primary btn-lg" onclick="showNewCotizacion()">
+                            <i class="fas fa-plus"></i> Nueva Cotización
+                        </button>
+                    </div>
+
+                    <!-- Filtros y búsqueda -->
+                    <div class="filters-bar">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Buscar cotización..." id="searchCotizacion">
+                        </div>
+                        <div class="filter-group">
+                            <select class="filter-select" id="filterEstadoCot">
+                                <option value="">Todos los estados</option>
+                                <option value="borrador">Borrador</option>
+                                <option value="enviada">Enviada</option>
+                                <option value="respondida">Respondida</option>
+                                <option value="adjudicada">Adjudicada</option>
+                                <option value="cancelada">Cancelada</option>
+                            </select>
+                            <select class="filter-select" id="filterFechaCot">
+                                <option value="">Todas las fechas</option>
+                                <option value="hoy">Hoy</option>
+                                <option value="semana">Esta semana</option>
+                                <option value="mes">Este mes</option>
+                                <option value="trimestre">Último trimestre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de cotizaciones -->
+                    <div class="table-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>N° Cotización</th>
+                                    <th>Fecha</th>
+                                    <th>Productos</th>
+                                    <th>Proveedores</th>
+                                    <th>Estado</th>
+                                    <th>Total Estimado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cotizacionesTableBody">
+                                <!-- Las cotizaciones se cargarán dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 2️⃣ CREAR NUEVA COTIZACIÓN -->
+                <section id="section-nueva-cotizacion" class="content-section">
+                    <div class="section-header-bar">
+                        <div>
+                            <h2><i class="fas fa-file-plus"></i> Nueva Cotización</h2>
+                            <p class="section-subtitle">Crear solicitud de cotización para enviar a proveedores</p>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-outline" onclick="cancelNewCotizacion()">
+                                <i class="fas fa-times"></i> Cancelar
+                            </button>
+                            <button class="btn btn-secondary" onclick="saveDraftCotizacion()">
+                                <i class="fas fa-save"></i> Guardar Borrador
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-wizard">
+                        <!-- Step Indicators -->
+                        <div class="wizard-steps">
+                            <div class="wizard-step active" data-step="1">
+                                <div class="step-number">1</div>
+                                <div class="step-label">Información General</div>
+                            </div>
+                            <div class="wizard-step" data-step="2">
+                                <div class="step-number">2</div>
+                                <div class="step-label">Productos</div>
+                            </div>
+                            <div class="wizard-step" data-step="3">
+                                <div class="step-number">3</div>
+                                <div class="step-label">Proveedores</div>
+                            </div>
+                            <div class="wizard-step" data-step="4">
+                                <div class="step-number">4</div>
+                                <div class="step-label">Revisión</div>
+                            </div>
+                        </div>
+
+                        <!-- PASO 1: Información General -->
+                        <div class="wizard-content active" data-content="1">
+                            <div class="form-card">
+                                <div class="form-card-header">
+                                    <h3><i class="fas fa-info-circle"></i> Información General</h3>
+                                </div>
+                                <div class="form-card-body">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>N° Cotización</label>
+                                            <input type="text" class="form-control" value="COT-2026-001" readonly>
+                                            <small class="form-hint">Generado automáticamente</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Fecha de Solicitud</label>
+                                            <input type="date" class="form-control" id="fechaCotizacion" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Fecha Límite de Respuesta</label>
+                                            <input type="date" class="form-control" id="fechaLimite" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Observaciones</label>
+                                        <textarea class="form-control" rows="4" placeholder="Detalles adicionales, condiciones especiales, urgencia, etc."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="wizard-actions">
+                                <button class="btn btn-primary" onclick="nextWizardStep()">
+                                    Siguiente <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- PASO 2: Productos Solicitados -->
+                        <div class="wizard-content" data-content="2">
+                            <div class="form-card">
+                                <div class="form-card-header">
+                                    <h3><i class="fas fa-box"></i> Productos Solicitados</h3>
+                                    <button class="btn btn-sm btn-primary" onclick="addProductToCotizacion()">
+                                        <i class="fas fa-plus"></i> Agregar Producto
+                                    </button>
+                                </div>
+                                <div class="form-card-body">
+                                    <div class="table-responsive">
+                                        <table class="data-table editable-table">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 40%">Producto</th>
+                                                    <th style="width: 25%">Categoría</th>
+                                                    <th style="width: 15%">Cantidad</th>
+                                                    <th style="width: 15%">Unidad</th>
+                                                    <th style="width: 5%"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="productsCotizacionTable">
+                                                <tr class="empty-state">
+                                                    <td colspan="5" class="text-center">
+                                                        <div class="empty-illustration">
+                                                            <i class="fas fa-box-open"></i>
+                                                            <p>No hay productos agregados</p>
+                                                            <button class="btn btn-sm btn-primary" onclick="addProductToCotizacion()">
+                                                                <i class="fas fa-plus"></i> Agregar Primer Producto
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="wizard-actions">
+                                <button class="btn btn-outline" onclick="prevWizardStep()">
+                                    <i class="fas fa-arrow-left"></i> Anterior
+                                </button>
+                                <button class="btn btn-primary" onclick="nextWizardStep()">
+                                    Siguiente <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- PASO 3: Selección de Proveedores -->
+                        <div class="wizard-content" data-content="3">
+                            <div class="form-card">
+                                <div class="form-card-header">
+                                    <h3><i class="fas fa-users"></i> Proveedores Invitados</h3>
+                                    <div class="search-box-inline">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" placeholder="Buscar proveedor..." id="searchProveedorCot">
+                                    </div>
+                                </div>
+                                <div class="form-card-body">
+                                    <div class="suppliers-grid" id="suppliersSelectionGrid">
+                                        <!-- Los proveedores se cargarán dinámicamente -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="wizard-actions">
+                                <button class="btn btn-outline" onclick="prevWizardStep()">
+                                    <i class="fas fa-arrow-left"></i> Anterior
+                                </button>
+                                <button class="btn btn-primary" onclick="nextWizardStep()">
+                                    Siguiente <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- PASO 4: Revisión y Envío -->
+                        <div class="wizard-content" data-content="4">
+                            <div class="form-card">
+                                <div class="form-card-header">
+                                    <h3><i class="fas fa-check-circle"></i> Revisión de Cotización</h3>
+                                </div>
+                                <div class="form-card-body">
+                                    <div class="review-section">
+                                        <h4>Información General</h4>
+                                        <div class="review-data">
+                                            <div class="review-item">
+                                                <span class="review-label">N° Cotización:</span>
+                                                <span class="review-value">COT-2026-001</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="review-label">Fecha Límite:</span>
+                                                <span class="review-value" id="reviewFechaLimite">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="review-section">
+                                        <h4>Productos Solicitados</h4>
+                                        <div id="reviewProductsList" class="review-list">
+                                            <!-- Se llenará dinámicamente -->
+                                        </div>
+                                    </div>
+
+                                    <div class="review-section">
+                                        <h4>Proveedores Invitados</h4>
+                                        <div id="reviewSuppliersList" class="review-list">
+                                            <!-- Se llenará dinámicamente -->
+                                        </div>
+                                    </div>
+
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle"></i>
+                                        Al enviar esta cotización, se notificará automáticamente a todos los proveedores seleccionados por correo electrónico y WhatsApp.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="wizard-actions">
+                                <button class="btn btn-outline" onclick="prevWizardStep()">
+                                    <i class="fas fa-arrow-left"></i> Anterior
+                                </button>
+                                <button class="btn btn-success btn-lg" onclick="sendCotizacion()">
+                                    <i class="fas fa-paper-plane"></i> Enviar Cotización
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3️⃣ DETALLE DE COTIZACIÓN -->
+                <section id="section-detalle-cotizacion" class="content-section">
+                    <div class="section-header-bar">
+                        <div>
+                            <h2><i class="fas fa-file-invoice"></i> <span id="cotizacionNumero">COT-2026-001</span></h2>
+                            <p class="section-subtitle">Detalle y seguimiento de cotización</p>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-outline" onclick="backToCotizaciones()">
+                                <i class="fas fa-arrow-left"></i> Volver
+                            </button>
+                            <button class="btn btn-secondary" onclick="exportCotizacionPDF()">
+                                <i class="fas fa-file-pdf"></i> Exportar PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Información de la Cotización -->
+                    <div class="info-cards-grid">
+                        <div class="info-card">
+                            <div class="info-card-icon blue">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="info-card-content">
+                                <span class="info-card-label">Fecha de Solicitud</span>
+                                <span class="info-card-value" id="detalleFechaSolicitud">10/02/2026</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-icon orange">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="info-card-content">
+                                <span class="info-card-label">Fecha Límite</span>
+                                <span class="info-card-value" id="detalleFechaLimite">15/02/2026</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-icon green">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="info-card-content">
+                                <span class="info-card-label">Proveedores Invitados</span>
+                                <span class="info-card-value" id="detalleProveedores">5</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-icon purple">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="info-card-content">
+                                <span class="info-card-label">Respuestas Recibidas</span>
+                                <span class="info-card-value" id="detalleRespuestas">3 de 5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs de Contenido -->
+                    <div class="tabs-container">
+                        <div class="tabs-header">
+                            <button class="tab-btn active" data-tab="productos">
+                                <i class="fas fa-box"></i> Productos Solicitados
+                            </button>
+                            <button class="tab-btn" data-tab="respuestas">
+                                <i class="fas fa-reply"></i> Respuestas de Proveedores
+                                <span class="badge badge-info">3</span>
+                            </button>
+                            <button class="tab-btn" data-tab="comparacion">
+                                <i class="fas fa-chart-bar"></i> Comparación
+                            </button>
+                        </div>
+
+                        <!-- TAB 1: Productos Solicitados -->
+                        <div class="tab-content active" data-content="productos">
+                            <div class="table-card">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Categoría</th>
+                                            <th>Cantidad</th>
+                                            <th>Unidad</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="detalleProductosTable">
+                                        <!-- Se llenará dinámicamente -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: Respuestas de Proveedores -->
+                        <div class="tab-content" data-content="respuestas">
+                            <div class="suppliers-responses-grid" id="suppliersResponsesGrid">
+                                <!-- Se llenará dinámicamente -->
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: Comparación -->
+                        <div class="tab-content" data-content="comparacion">
+                            <div class="comparison-header">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <strong>Comparación por Producto:</strong> Vea el mejor precio para cada producto individualmente y compare cuál proveedor le conviene más según sus necesidades.
+                                </div>
+                            </div>
+                            <div class="table-card">
+                                <table class="data-table comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Proveedor / Producto</th>
+                                            <th>Precio Unitario</th>
+                                            <th>Subtotal</th>
+                                            <th>Recomendación</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="comparisonTableBody">
+                                        <!-- Se llenará dinámicamente -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4️⃣ COMPARADOR INTELIGENTE -->
+                <section id="section-comparador" class="content-section">
+                    <div class="section-header-bar">
+                        <div>
+                            <h2><i class="fas fa-brain"></i> Comparador Inteligente</h2>
+                            <p class="section-subtitle">Análisis automático de la mejor opción</p>
+                        </div>
+                        <button class="btn btn-outline" onclick="backToDetalleCotizacion()">
+                            <i class="fas fa-arrow-left"></i> Volver
+                        </button>
+                    </div>
+
+                    <!-- Recomendación Principal -->
+                    <div class="recommendation-card winner">
+                        <div class="recommendation-badge">
+                            <i class="fas fa-trophy"></i> MEJOR OPCIÓN RECOMENDADA
+                        </div>
+                        <div class="recommendation-content">
+                            <div class="supplier-winner-info">
+                                <div class="supplier-avatar">
+                                    <i class="fas fa-store"></i>
+                                </div>
+                                <div class="supplier-details">
+                                    <h2 id="winnerSupplierName">Agropecuaria La Esperanza</h2>
+                                    <div class="supplier-meta">
+                                        <span><i class="fas fa-star"></i> 4.8/5.0</span>
+                                        <span><i class="fas fa-box"></i> 234 pedidos</span>
+                                        <span><i class="fas fa-truck"></i> 3-5 días</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="winner-price">
+                                <span class="price-label">Precio Total</span>
+                                <span class="price-value" id="winnerPrice">$1,245,000</span>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-explanation">
+                            <h3><i class="fas fa-info-circle"></i> ¿Por qué esta opción?</h3>
+                            <div class="explanation-grid">
+                                <div class="explanation-item">
+                                    <div class="explanation-icon green">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="explanation-text">
+                                        <strong>Mejor relación precio-calidad</strong>
+                                        <p>Precio competitivo con excelente historial de calidad de productos</p>
+                                    </div>
+                                </div>
+                                <div class="explanation-item">
+                                    <div class="explanation-icon green">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="explanation-text">
+                                        <strong>Tiempo de entrega óptimo</strong>
+                                        <p>Cumple con los plazos requeridos (3-5 días hábiles)</p>
+                                    </div>
+                                </div>
+                                <div class="explanation-item">
+                                    <div class="explanation-icon green">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="explanation-text">
+                                        <strong>Proveedor confiable</strong>
+                                        <p>98% de cumplimiento en entregas anteriores y productos de calidad</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-action">
+                            <button class="btn btn-success btn-lg btn-block" onclick="showAdjudicarModal()">
+                                <i class="fas fa-award"></i> Adjudicar Cotización a este Proveedor
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Comparación Visual -->
+                    <div class="comparison-charts">
+                        <h3><i class="fas fa-chart-line"></i> Comparación Detallada por Producto</h3>
+                        <div class="alert alert-info" style="margin-bottom: 20px;">
+                            <i class="fas fa-info-circle"></i>
+                            <strong>Análisis Producto por Producto:</strong> Compare precios unitarios para cada producto y vea cuál proveedor le conviene más para cada categoría.
+                        </div>
+                        <div class="table-card">
+                            <table class="data-table comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Producto / Proveedor</th>
+                                        <th>Precio Unitario</th>
+                                        <th>Subtotal</th>
+                                        <th>Mejor Opción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="comparadorProductosTable">
+                                    <!-- Se llenará dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Otras Ofertas -->
+                    <div class="other-offers">
+                        <h3>Resumen por Proveedor</h3>
+                        <div class="offers-grid" id="otherOffersGrid">
+                            <!-- Se llenará dinámicamente -->
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Footer Discreto -->
+            <footer class="dashboard-footer">
+                <div class="footer-content">
+                    <span class="footer-text">El Galpón - Sistema de Inventario © 2026</span>
+                    <span class="footer-separator">•</span>
+                    <span class="footer-text">Alcalá, Valle del Cauca</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ========== MODALES ========== -->
+    <!-- Modal de Confirmación -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle">Confirmar acción</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <p>¿Está seguro de realizar esta acción?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-primary" id="modalConfirmBtn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Producto -->
+    <div id="productDetailModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-container large">
+            <div class="modal-header">
+                <h3>Detalle del Producto</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="productDetailBody">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Gestión de Usuarios -->
+    <div id="userModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="userModalTitle">Agregar Nuevo Usuario</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="userForm" class="user-form">
+                    <div class="form-group">
+                        <label for="userName">Nombre Completo *</label>
+                        <input type="text" id="userName" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Email *</label>
+                        <input type="email" id="userEmail" placeholder="ejemplo@elgalpon-alcala.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userUsername">Usuario *</label>
+                        <input type="text" id="userUsername" placeholder="Usuario para login" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userPassword">Contraseña *</label>
+                        <input type="password" id="userPassword" placeholder="Contraseña segura" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userRole">Rol *</label>
+                        <select id="userRole" required>
+                            <option value="">Seleccionar rol...</option>
+                            <option value="admin">Administrador</option>
+                            <option value="empleado">Empleado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="userActive" checked>
+                            <span>Usuario activo</span>
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="saveUser()">Guardar Usuario</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Ingreso de Stock -->
+    <div id="ingresoModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Registrar Ingreso</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="ingresoForm" class="product-form">
+                    <input type="hidden" id="ingresoCodigo">
+                    <div class="form-group">
+                        <label for="ingresoCantidad">Cantidad *</label>
+                        <input type="number" id="ingresoCantidad" placeholder="Cantidad ingresada" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ingresoPrecio">Precio de Compra por Unidad *</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">$</span>
+                            <input type="number" id="ingresoPrecio" placeholder="Precio de compra" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="ingresoLote">Lote / Serie</label>
+                        <input type="text" id="ingresoLote" placeholder="Opcional">
+                    </div>
+                    <div class="form-group">
+                        <label for="ingresoProveedor">Proveedor</label>
+                        <select id="ingresoProveedor">
+                            <option value="">Seleccionar proveedor...</option>
+                            <!-- Opciones pobladas dinámicamente desde JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ingresoReferencia">Referencia / Documento</label>
+                        <input type="text" id="ingresoReferencia" placeholder="Factura / Orden de compra">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="registerIngresoFromModal()">Registrar Ingreso</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Detalle de Proveedor -->
+    <div id="supplierDetailModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-container large">
+            <div class="modal-header">
+                <h3 id="supplierDetailTitle">Detalle del Proveedor</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="supplierDetailBody">
+                    <!-- Contenido dinámico cargado desde JS -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Cerrar</button>
+                <button class="btn btn-secondary" onclick="requestQuotation()">
+                    <i class="fas fa-file-invoice"></i> Solicitar Cotización
+                </button>
+                <button class="btn btn-primary admin-only" onclick="openPaymentModal()">
+                    <i class="fas fa-dollar-sign"></i> Registrar Pago
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Pago a Proveedor -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Registrar Pago</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="paymentForm">
+                    <input type="hidden" id="paymentSupplierId">
+                    <div class="form-group">
+                        <label>Proveedor</label>
+                        <input type="text" id="paymentSupplierName" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Deuda Actual</label>
+                        <input type="text" id="paymentCurrentDebt" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentAmount">Monto a Pagar *</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">$</span>
+                            <input type="number" id="paymentAmount" placeholder="Monto del pago" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Método de Pago *</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Seleccionar método...</option>
+                            <option value="efectivo">Efectivo</option>
+                            <option value="transferencia">Transferencia Bancaria</option>
+                            <option value="cheque">Cheque</option>
+                            <option value="credito">Tarjeta de Crédito</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentReference">Referencia / Comprobante</label>
+                        <input type="text" id="paymentReference" placeholder="Número de comprobante o referencia">
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentNotes">Notas</label>
+                        <textarea id="paymentNotes" rows="2" placeholder="Notas adicionales sobre el pago"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="registerPayment()">Registrar Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Solicitud de Cotización -->
+    <div id="quotationModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Solicitar Cotización</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="quotationForm">
+                    <input type="hidden" id="quotationSupplierId">
+                    <div class="form-group">
+                        <label>Proveedor</label>
+                        <input type="text" id="quotationSupplierName" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="quotationProducts">Productos a Cotizar *</label>
+                        <textarea id="quotationProducts" rows="3" placeholder="Lista de productos que necesitas cotizar..." required></textarea>
+                        <span class="form-hint">Ej: Dog Chow 21kg x 50 unidades, Cat Chow 8kg x 30 unidades</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="quotationDeliveryDate">Fecha de Entrega Requerida</label>
+                        <input type="date" id="quotationDeliveryDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="quotationNotes">Notas Adicionales</label>
+                        <textarea id="quotationNotes" rows="2" placeholder="Especificaciones, condiciones especiales, etc."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="sendQuotation()">
+                    <i class="fas fa-paper-plane"></i> Enviar Solicitud
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== NOTIFICACIONES TOAST ========== -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script src="js/app.js"></script>
+    <script src="js/advanced-features.js"></script>
+</body>
+</html>
+
